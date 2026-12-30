@@ -27,8 +27,10 @@ Use `packages/<namespace>/` for a package. A namespace may contain several slash
 | `tests/` | Test inputs, expected results and replay instructions |
 | `data/imports.schemeta` | Optional bindings from local aliases to fully qualified definitions |
 | `data/labels/province.vocabulary` | Definition named `geo/cn/province.vocabulary` |
-| `data/@/zhejiang/city.vocabulary` | Definition named `geo/cn/zhejiang-city.vocabulary` |
+| `data/zhejiang-city.vocabulary` | Definition named `geo/cn/zhejiang-city.vocabulary` |
 
-Ordinary folders such as `labels/` organize files without changing their names. Under a top-level `@/` within a mount, directory segments join the instance name with hyphens. The last example therefore conflicts with a flat `data/zhejiang-city.vocabulary`. Keep just one spelling.
+Ordinary folders such as `labels/` organize files without changing their names. Prefer the flat spelling above for distribution. A top-level directory named `@` in a mount is a compatibility layout. For example, `data/@/zhejiang/city.vocabulary` denotes the same definition as the last row. Keep only one spelling. POSIX permits a directory called `@` but its portable filename character set excludes that character. See [names and mounts](https://github.com/mountain/ontog-spec/blob/main/spec/names.md).
 
 The deployment owner supplies `mounts.schemeta` outside the packages. For this layout, a deployment rooted at the repository could bind `geo/cn` to `packages/geo/cn/data`. A consuming package imports `geo/cn/province.vocabulary` under a local name such as `province`. Moving the data directory then changes only the mount record.
+
+A deployment can pin each namespace in `libraries.schemeta`. See [library references](https://github.com/mountain/ontog-spec/blob/main/spec/libraries.md).
