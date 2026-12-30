@@ -29,7 +29,7 @@
 | `data/labels/province.vocabulary` | 定义全名为 `geo/cn/province.vocabulary` |
 | `data/zhejiang-city.vocabulary` | 定义全名为 `geo/cn/zhejiang-city.vocabulary` |
 
-`labels/` 等普通目录只整理文件，不改变名字。分发时优先采用上表的平铺写法。挂载根下名为 `@` 的目录用于兼容分层布局。例如 `data/@/zhejiang/city.vocabulary` 与最后一行表示同一定义，两种写法只能保留一种。POSIX 允许名为 `@` 的目录，但其可移植文件名字符集不含这个字符。详见[名字与挂载](https://github.com/mountain/ontog-spec/blob/main/spec/names.zh-CN.md)。
+实例名须完整写在文件名里。把城市表移到 `data/cities/zhejiang-city.vocabulary`，全名不变。若写成 `data/zhejiang/city.vocabulary`，定义的全名就是 `geo/cn/city.vocabulary`。同一库包内的 `instance.kind` 文件名必须唯一，分放在不同子目录也不能重名。`imports.schemeta` 须放在 `data/` 的根目录。详见[名字与挂载](https://github.com/mountain/ontog-spec/blob/main/spec/names.zh-CN.md)。
 
 部署方在库包之外提供 `mounts.schemeta`。按上述布局，若以仓库为部署根目录，可将 `geo/cn` 绑定到 `packages/geo/cn/data`。其他库包可以用 `province` 这样的本地名导入 `geo/cn/province.vocabulary`。日后移动数据目录，只需改动挂载记录。
 
