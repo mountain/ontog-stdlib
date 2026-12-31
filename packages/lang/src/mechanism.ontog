@@ -1,0 +1,161 @@
+# 06 · Mechanism · 变换与计算
+# L1 / O3. Which operation comes first matters. 绝对值和取负的次序会改变结果。
+
+operation.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    操作
+    A specified way to act on one or more inputs.
+    对一个或多个输入施行处理的规定方式。
+}
+
+function.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    函数
+    A relation associating each input in its declared domain with exactly one output.
+    把定义域内的每个输入关联到唯一输出的关系。
+}
+
+transformation.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    变换
+    An operation viewed through how it carries an input state or object to an output state or object.
+    着眼于输入状态或对象怎样变为输出状态或对象的一项操作。
+}
+
+composition.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    组合
+    The construction of one operation or protocol from others according to a specified rule.
+    依照给定规则，从已有的操作或协议构造出新的操作或协议。
+}
+
+application.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    应用
+    One use of an operation on specified arguments.
+    将一项操作施于一组具体论元。
+}
+
+substitution.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    代换
+    Replacing variables by the expressions assigned to them. In a simultaneous substitution, replacements are inserted once without rewriting each other.
+    按代换表用表达式替换变量。同时代换只替换原式中的变量，不再改写刚代入的内容。
+}
+
+evaluation.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    求值
+    Determining the result of an expression under given bindings and interpretation rules.
+    依据给定绑定和解释规则，确定表达式的结果。
+}
+
+solution.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    解
+    An assignment satisfying all the stated conditions.
+    同时满足所给条件的一组赋值。
+}
+
+constraint.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    约束
+    A condition restricting admissible values or combinations of values.
+    限定哪些值或哪些取值组合可以成立的条件。
+}
+
+projection.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    投影
+    Selecting particular components of each tuple in a relation.
+    从关系的每个元组中取出指定分量的操作。
+}
+
+intersection.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    求交
+    Forming the set of members shared by all the given sets.
+    取出所有给定集合共有的成员，组成新的集合。
+}
+
+walk.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    遍历
+    Following a specified relation or order from a starting point, taking further steps as needed.
+    从起点出发，沿给定关系或次序按需逐步访问。
+}
+
+compose.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    复合
+    Connect operations so that the result of one supplies the input of the next.
+    依次接合操作，让前一步的结果成为后一步的输入。
+}
+
+fold.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    折叠
+    Combine each successive item with an accumulated result to obtain the next result.
+    依次把每一项与当前累积结果结合，得到下一步的结果。
+}
+
+# O3 divisor records expose magnitude, sign and opposite. Both fields read the same input.
+# O3 的约数记录给出绝对值、符号和相反符号。两个字段都读取原输入。
+negate.transformation {
+    {divisor:magnitude}｜{divisor:sign}
+
+    {magnitude}
+    {opposite}
+}
+
+magnitude.transformation {
+    {divisor:magnitude}｜{divisor:sign}
+
+    {magnitude}
+    positive
+}
+
+negate-then-magnitude.transformation {
+    {transformation:step}
+
+    negate
+
+    magnitude
+}
+
+calculations.schema {
+    {concept:input}｜{concept:first}｜{concept:second}｜{concept:result}
+
+    object.concept
+    transformation.concept
+    transformation.concept
+    object.concept
+}
+
+calculations.relation {
+    {object:input}｜{transformation:first}｜{transformation:second}｜{object:result}
+
+    8
+    negate
+    magnitude
+    8
+
+    8
+    magnitude
+    negate
+    -8
+}

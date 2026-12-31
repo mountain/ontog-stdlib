@@ -1,0 +1,157 @@
+# 05 · Representation · 表征与描述
+# S0 / R0. Describe the very records used to define these terms. 用这组词描述词条自身的记录。
+
+representation.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    表征
+    A particular way an object is presented, such as text, a diagram or a byte sequence.
+    对象的一种具体呈现，例如文字、图示或字节序列。
+}
+
+description.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    描述
+    A statement about an object, its features or the relations in which it participates.
+    关于对象、其特征或它所参与的关系的陈述。
+}
+
+schema.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    模式
+    A description of the structure of records or of the rules used to interpret them.
+    对记录结构或其解释规则的描述。
+}
+
+definition.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    定义
+    A named declaration that specifies what a name denotes in its namespace.
+    在名字空间中规定一个名字所指的具名声明。
+}
+
+record.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    记录
+    One complete assignment of values to the fields declared by a header.
+    按表头给出的各个字段填入值后构成的一个完整单位。
+}
+
+vocabulary.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    词表
+    A collection of entries available for reference or selection, possibly with several representations per entry.
+    供引用或选择的一组词项。每个词项可以有多种表征。
+}
+
+template.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    模板
+    A representation with slots to be filled from bindings.
+    留有槽位，待按绑定填入内容的一种表征。
+}
+
+variable.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    变量
+    A place for a value that can vary across assignments and be shared within one assignment.
+    在不同赋值中可以取不同值，在同一赋值中可以共用的一个位置。
+}
+
+binding.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    绑定
+    The association of a variable or role with a value in a particular scope.
+    在给定范围内，把变量或角色同一个值关联起来的联系。
+}
+
+expression.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    表达式
+    A construction that an interpretation can evaluate or relate to possible values.
+    依据给定解释可以求值或求出相容取值的构造。
+}
+
+reference.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    引用
+    An occurrence of a name that points to a definition or binding visible at that position.
+    在某个位置使用名字，指向该处可见的定义或绑定。
+}
+
+namespace.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    名字空间
+    A scope in which an instance name and a kind together identify a definition.
+    在其中由实例名和种类共同确定一项定义的命名范围。
+}
+
+# In order, these three rows describe every concept header in the nine files.
+# 依次读下面三行，便得到九份文件中每条概念定义的表头。
+concept-fields.schema {
+    {concept:whole}｜{concept:part}｜{concept:use}
+
+    kind.concept
+    kind.concept
+    role.concept
+}
+
+concept-fields.relation {
+    {kind:whole}｜{kind:part}｜{role:use}
+
+    concept
+    name
+    zh
+
+    concept
+    description
+    english
+
+    concept
+    description
+    chinese
+}
+
+# schema is singular, schemata is plural. WD1 still writes schemeta.
+# schema 用于单数，schemata 用于复数。WD1 仍沿用历史拼写 schemeta。
+schemata.relation {
+    {operation:use}｜{name:schema}
+
+    describe
+    concept-fields.schema
+
+    classify
+    classification.schema
+
+    observe
+    observations.schema
+
+    compare
+    comparisons.schema
+
+    locate
+    occurrences.schema
+
+    calculate
+    calculations.schema
+
+    admit
+    admissions.schema
+
+    infer
+    inferences.schema
+
+    check
+    obligations.schema
+}

@@ -1,0 +1,179 @@
+# 07 · Protocol · 协议与行为
+# P0 / O4. A protocol may constrain what a caller can observe and which calls may follow. 协议可以约定可见的区别和允许的调用。
+
+protocol.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    协议
+    An agreement specifying permitted interactions, observable outcomes and the laws an implementation must satisfy.
+    对允许的交互、可观察的结果和实现须满足的规律所作的约定。
+}
+
+action.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    动作
+    A particular operation that a participant can perform in a given state.
+    参与者在给定状态下可以施行的一项具体操作。
+}
+
+event.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    事件
+    An occurrence that can be observed or recorded, such as the arrival of an input.
+    过程中发生的、可以观察或记录的事情，例如收到一项输入。
+}
+
+state.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    状态
+    Information retained at a point in a process to determine what can happen next.
+    在过程的某一时刻保留的信息，用来确定接下来可能发生什么。
+}
+
+transition.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    转移
+    A relation between a state and a possible next state under specified conditions.
+    在指定条件下，当前状态与一个可能的后继状态之间的关系。
+}
+
+trace.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    轨迹
+    The ordered record of calls or events visible in a run.
+    一次运行中可见的调用或事件按先后次序留下的记录。
+}
+
+history.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    历史
+    A course of states, actions and events that may include details omitted from the visible trace.
+    由状态、动作和事件构成的一段过程，可以包含可见轨迹中未记录的细节。
+}
+
+precondition.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    前置条件
+    A condition required before an action is performed.
+    执行动作之前必须满足的条件。
+}
+
+postcondition.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    后置条件
+    A condition promised on completion of an action when its preconditions hold.
+    在前置条件成立时，动作完成后应当满足的条件。
+}
+
+effect.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    效果
+    A change an action produces in the state or the surrounding environment.
+    动作对状态或外部环境造成的改变。
+}
+
+resource.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    资源
+    Something an action may require, reserve, consume or release.
+    动作可能需要、占用、消耗或释放的东西。
+}
+
+reader.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    读取器
+    The role a component takes when it recovers an object from a representation under a reading protocol.
+    组件按读取协议从表征中还原对象时承担的角色。
+}
+
+writer.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    写入器
+    The role of a component that produces a representation of an object under a writing protocol.
+    组件按写出协议将对象表征出来时承担的角色。
+}
+
+# O4 admits the first call freely. The next call is compared with its predecessor.
+# 第一次调用自由选择。此后每次都与前一次比较。
+reuse-name.protocol {
+    {law:between}｜{identity:by}
+
+    reuse
+    name
+}
+
+change-name.protocol {
+    {law:between}｜{identity:by}
+
+    change
+    name
+}
+
+reuse-then-change.protocol {
+    {protocol:left}｜{composition:by}｜{protocol:right}
+
+    reuse-name
+    then
+    change-name
+}
+
+# "then" resets the rule at a cut and passes the current value on.
+# 交接时重新检查相邻关系，数据则继续传递。
+admissions.schema {
+    {concept:under}｜{concept:calls}｜{concept:verdict}
+
+    protocol.concept
+    trace.concept
+    observation.concept
+}
+
+admissions.relation {
+    {protocol:under}｜{trace:calls}｜{observation:verdict}
+
+    reuse-name
+    negate negate
+    allow
+
+    change-name
+    negate negate
+    reject
+
+    reuse-name
+    negate magnitude
+    reject
+
+    change-name
+    negate magnitude
+    allow
+
+    reuse-then-change
+    negate negate magnitude
+    allow
+}
+
+# The roles are distinct from the functions a particular implementation supplies.
+# 角色与承担它的具体函数可以分别命名。
+io-functions.relation {
+    {role:use}｜{function:apply}
+
+    reader
+    read
+
+    writer
+    write
+
+    normalizer
+    canonicalize
+}

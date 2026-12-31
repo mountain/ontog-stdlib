@@ -1,0 +1,112 @@
+# 01 · Distinction · 区分与指示
+# F0 / O0. Keep a boundary fixed and change the side indicated. 边界不动，换一个指示方向。
+
+distinction.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    区分
+    A separation of possibilities that puts some pairs on different sides of a boundary.
+    在可能情形之间划出界限，使其中某些情形分处两侧。
+}
+
+indication.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    指示
+    The selection of one side of a distinction as the side meant on this occasion.
+    在一项区分中，选定这一次所指的一侧。
+}
+
+observation.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    观察
+    A reading taken under specified conditions, together with the way it was obtained.
+    在给定条件下对某个对象取得的读数及其取得方式。
+}
+
+form.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    形式
+    An expression built from marked and unmarked spaces by enclosure and juxtaposition.
+    以有标记和无标记的空间为起点，通过包围和并列构成的表达式。
+}
+
+mark.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    标记
+    A sign that draws a boundary and can indicate a value in the calculus of forms.
+    在形式演算中划出边界，也可用来指示一个值的记号。
+}
+
+crossing.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    穿越
+    Passing across a boundary. In the two-valued interpretation, one crossing reverses the value.
+    从界限的一侧到达另一侧。在二值解释下，穿越一次使取值反转。
+}
+
+calling.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    呼唤
+    The law that two adjacent empty marks have the same value as one empty mark.
+    两个空标记并列与一个空标记同值的规律。
+}
+
+# b selects the inside of the Hangzhou boundary. c selects its outside.
+# b 指杭州这一侧，c 指同一条边界的另一侧。
+observations.schema {
+    {concept:variable}｜{concept:boundary}｜{concept:side}｜{concept:point}｜{concept:reading}
+
+    role.concept
+    distinction.concept
+    indication.concept
+    object.concept
+    observation.concept
+}
+
+observations.relation {
+    {role:variable}｜{distinction:boundary}｜{indication:side}｜{object:point}｜{observation:reading}
+
+    b
+    hangzhou
+    inside
+    hangzhou.city
+    yes
+
+    c
+    hangzhou
+    outside
+    hangzhou.city
+    no
+
+    b
+    hangzhou
+    inside
+    ningbo.city
+    no
+
+    c
+    hangzhou
+    outside
+    ningbo.city
+    yes
+}
+
+# A1 concerns the empty mark. C5 extends repetition to an arbitrary form.
+# A1 说的是空标记。任意形式的重复同值是推得的 C5 迭代律。
+form-laws.relation {
+    {law:name}｜{form:left}｜{form:right}
+
+    calling
+    ()()
+    ()
+
+    iteration
+    aa
+    a
+}

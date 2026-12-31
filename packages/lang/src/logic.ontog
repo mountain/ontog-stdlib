@@ -1,0 +1,143 @@
+# 08 · Logic · 逻辑与知识
+# W1. A hypothetical hospital illustrates the scope of a default. 以一家假想医院说明默认规则的适用范围。
+
+proposition.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    命题
+    A statement whose truth can be considered in a specified interpretation.
+    可以在指定解释下讨论其真假的陈述。
+}
+
+predicate.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    谓词
+    An expression that yields a proposition when its arguments are supplied.
+    给定论元后构成命题的表达式。
+}
+
+fact.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    事实
+    A proposition taken as given within a specified world and scope.
+    在指定世界和适用范围内作为已知条件采用的命题。
+}
+
+condition.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    条件
+    A requirement on which the applicability of a judgment or action depends.
+    决定某项判断或动作是否适用的要求。
+}
+
+rule.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    规则
+    A specification of what may be concluded or done when stated conditions hold.
+    规定在给定条件成立时可以推出什么或采取什么行动。
+}
+
+world.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    世界
+    One coherent assignment of facts and interpretations in a model.
+    模型中一套彼此相容的事实和解释。
+}
+
+possibility.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    可能性
+    Truth of a proposition in at least one of the worlds under consideration.
+    在所考虑的世界中，至少有一个世界使该命题成立。
+}
+
+necessity.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    必然性
+    Truth of a proposition in every world under consideration.
+    命题在所考虑的每个世界中都成立。
+}
+
+default.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    默认
+    A defeasible rule used while its conditions hold and no applicable exception defeats it.
+    在适用条件满足且没有例外使其失效时采用的可撤回规则。
+}
+
+preference.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    偏好
+    A ranking of alternatives used to favor some admissible possibilities over others.
+    在可行的备选情形之间规定优先次序的关系。
+}
+
+exception.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    例外
+    A circumstance that blocks or overrides an otherwise applicable rule in its scope.
+    在一定范围内使原本适用的规则失效或被覆盖的情形。
+}
+
+scope.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    适用域
+    The range of cases, places or times in which a fact, binding or rule applies.
+    事实、绑定或规则适用的情形、地点或时间范围。
+}
+
+dependency.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    依赖
+    A link from a result to a premise, choice or rule used to obtain it.
+    从一项结果追溯到取得该结果所用的前提、选择或规则的联系。
+}
+
+# Zhang is the more skilled surgeon in this example. Lower skill favors easier assignments only on skill-based shifts.
+# 假定张医生的技术相对更好。仅在按能力分配时，才默认李医生分到较容易的病例。
+# A rota or temporary cover removes that support without determining the opposite conclusion.
+# 轮班或临时替班使这一推断失去依据，仍不能据此断定相反结论。
+inferences.schema {
+    {concept:within}｜{concept:arrangement}｜{concept:question}｜{concept:status}
+
+    scope.concept
+    fact.concept
+    proposition.concept
+    observation.concept
+}
+
+inferences.relation {
+    {scope:within}｜{fact:arrangement}｜{proposition:question}｜{observation:status}
+
+    day
+    by-skill
+    li-gets-easier-cases
+    supported
+
+    night
+    by-rotation
+    li-gets-easier-cases
+    undetermined
+
+    day-during-cover
+    temporary-cover
+    li-gets-easier-cases
+    undetermined
+
+    day-after-cover
+    by-skill
+    li-gets-easier-cases
+    supported
+}

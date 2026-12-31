@@ -1,0 +1,7 @@
+{name:local}｜{name:source}
+
+input-reader
+lang/reader.concept
+
+output-writer
+lang/writer.concept

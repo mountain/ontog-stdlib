@@ -2,7 +2,29 @@
 
 [English](README.md) · [语言规范草案](https://github.com/mountain/ontog-spec) · [引擎与示例](https://github.com/mountain/ontog) · [MIT 许可](LICENSE)
 
-本仓库说明如何贡献和组织可复用的 OntoG 库包。**目前尚未收录任何库包。** 下列目录约定依据语言规范工作草案拟定。
+[**lang**](packages/lang/README.zh-CN.md) 是标准库的第一个基础包，为其他包提供共用的概念名称。可以从[九份源码](packages/lang/src/)读起，也可以先看[下游引用示例](packages/lang/tests/consumer/)。
+
+## 基础库如何生长
+
+`lang` 不依赖其他包。其余基础包显式导入自己用到的 `lang` 概念。没有隐式导入。基础包之间也可以按需引用，依赖关系保持无环。
+
+| 后续方向 | 可从 `lang` 导入的概念 | 留给相应库包的问题 |
+| --- | --- | --- |
+| 基本类型 | `kind`、`domain`、`equality` | 两种整数写法在什么条件下表示同一个值？ |
+| 集合 | `member`、`occurrence`、`identity` | 按成员判断时，哪些重复出现可以合并？ |
+| 逻辑 | `premise`、`inference`、`conclusion` | 撤回一项前提后，还能推出什么？ |
+| `io` | `reader`、`writer`、`event` | 读取时如何区分空输入与流结束？ |
+| `codecs` | `representation`、`function`、`equivalence` | 编解码往返后应当保留哪些区别？ |
+| `datetime` | `identity`、`context`、`representation` | 两个时间戳何时指向同一时刻？ |
+
+上表所列各方向仍在规划中。目前只安装 `lang`。具体行为先写在使用它的包里，配上正例和反例。等多个包共用一条规则，再审查其前提，决定是否归入 `lang`。依赖地点或日期的观测事实单独维护。例如历法规则可以精确定义，各地民用时间的变更则要注明资料来源和生效日期。
+
+在仓库根目录用 Python 3.9 或更新版本执行
+
+~~~sh
+python3 -B packages/lang/tests/check.py
+python3 -B packages/lang/build.py build/packages/lang/data
+~~~
 
 ## 收录准则
 
@@ -18,7 +40,7 @@
 
 ## 目录约定
 
-每个库包放在 `packages/<namespace>/` 下。名字空间可由斜杠分隔的多段名称组成。只挂载库包的 `data/` 目录。下表以假设的 `geo/cn` 库包说明布局。
+每个库包放在 `packages/<namespace>/` 下。名字空间可由斜杠分隔的多段名称组成。只挂载安装后的 `data/` 目录。以 `src/*.ontog` 编写的包在新的部署目录中生成 `data/`，生成物不纳入版本控制。下表以假设的 `geo/cn` 库包说明布局。
 
 | 相对于 `packages/geo/cn/` 的路径 | 用途 |
 | --- | --- |

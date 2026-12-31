@@ -1,0 +1,162 @@
+# 09 · Verification · 证明与核验
+# F0 / P0. Which observation must a rewrite preserve? 一次改写究竟必须保持哪一种观察？
+
+claim.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    主张
+    A statement put forward for examination or justification.
+    提出并有待审查或说明依据的陈述。
+}
+
+assumption.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    假设
+    A statement provisionally accepted within the scope of an argument.
+    在一段论证的范围内暂时接受的陈述。
+}
+
+premise.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    前提
+    A judgment used as an input to a particular inference.
+    在一次具体推理中用作输入的判断。
+}
+
+conclusion.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    结论
+    The judgment that a particular inference yields.
+    由一次具体推理得到的判断。
+}
+
+axiom.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    公理
+    A statement accepted as a starting point of a specified deductive system.
+    在给定演绎系统内作为推理起点接受的陈述。
+}
+
+theorem.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    定理
+    A statement established by a proof in a specified system.
+    在给定系统中已经由证明确立的陈述。
+}
+
+law.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    规律
+    A general condition that objects or operations of a given kind are required or claimed to satisfy.
+    对某类对象或操作提出的普遍条件，可以作为要求，也可以作为待证主张。
+}
+
+obligation.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    证明义务
+    A claim that must be established to justify a specified use, implementation or transformation.
+    为了证明某项使用、实现或变换符合要求，必须确立的主张。
+}
+
+inference.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    推理
+    A step from premises to a conclusion licensed by a rule.
+    依照规则从前提得到结论的一步。
+}
+
+derivation.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    推导
+    An arrangement of inference steps showing how later judgments depend on earlier ones.
+    组织起来的一组推理步骤，说明后面的判断如何依赖先前的判断。
+}
+
+proof.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    证明
+    A derivation or other checkable evidence establishing a claim from permitted assumptions and rules.
+    依据允许采用的假设和规则，足以确立一项主张的推导或其他可核验证据。
+}
+
+witness.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    见证
+    A particular object or assignment that satisfies an existence claim.
+    满足存在性主张所列条件的具体对象或赋值。
+}
+
+counterexample.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    反例
+    An admissible instance in which a proposed general claim fails.
+    符合前提却使一项普遍主张失效的具体实例。
+}
+
+verification.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    核验
+    The act of checking that supplied evidence establishes a claim under the stated rules.
+    依据明示的规则，检查所给证据是否足以确立主张的过程。
+}
+
+provenance.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    来源
+    The recorded origin of a statement or result and the steps by which it was obtained.
+    一项陈述或结果从何而来，以及经过哪些步骤得到的记录。
+}
+
+# AAB describes three equally likely positions. These are checks of this example.
+# AAB 表示三个等概率位置。下表只核对此例，不据此宣称普遍定理。
+obligations.schema {
+    {concept:rewrite}｜{concept:preserve}｜{concept:before}｜{concept:after}｜{concept:verdict}
+
+    transformation.concept
+    obligation.concept
+    observation.concept
+    observation.concept
+    conclusion.concept
+}
+
+obligations.relation {
+    {transformation:rewrite}｜{obligation:preserve}｜{observation:before}｜{observation:after}｜{conclusion:verdict}
+
+    AAB-to-AB
+    members
+    A B
+    A B
+    pass
+
+    AAB-to-AB
+    probability-of-A
+    2/3
+    1/2
+    fail
+
+    AAABBB-to-AB
+    probability-of-A
+    1/2
+    1/2
+    pass
+
+    AAABBB-to-AB
+    occurrence-count
+    6
+    2
+    fail
+}

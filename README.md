@@ -2,7 +2,29 @@
 
 [简体中文](README.zh-CN.md) · [Language draft](https://github.com/mountain/ontog-spec) · [Engine and demos](https://github.com/mountain/ontog) · [MIT license](LICENSE)
 
-This repository defines how to contribute and organize reusable OntoG packages. **No packages have been admitted yet.** The directory conventions below follow the working language draft.
+[**lang**](packages/lang/README.md) is the first foundation package. It gives other packages names for the concepts they use. Start with the nine [source files](packages/lang/src/) or try the [consumer fixture](packages/lang/tests/consumer/).
+
+## How the foundation grows
+
+`lang` has no package dependencies. Each other foundation package explicitly imports the concepts it uses from `lang`. There is no implicit prelude. A package may also depend on another foundation package. Keep the dependency graph acyclic.
+
+| Planned work | Examples of concepts from `lang` | A question for the package |
+| --- | --- | --- |
+| Basic types | `kind`, `domain`, `equality` | When do two integer spellings denote one value? |
+| Sets | `member`, `occurrence`, `identity` | Which duplicates disappear under membership? |
+| Logic | `premise`, `inference`, `conclusion` | What follows when a premise is withdrawn? |
+| `io` | `reader`, `writer`, `event` | How does a read distinguish empty input from end of stream? |
+| `codecs` | `representation`, `function`, `equivalence` | Which distinctions survive a round trip? |
+| `datetime` | `identity`, `context`, `representation` | When do two timestamps denote the same instant? |
+
+Only `lang` is installed by the instructions below. The table identifies future work. Specify each behavior in its owning package with an example and a counterexample. When several packages share a rule, review its assumptions before moving it into `lang`. Keep observations that depend on place or time outside the shared definitions. For instance, a calendar rule can be defined exactly while local changes of civil time need a dated source.
+
+From the repository root with Python 3.9 or newer, run
+
+~~~sh
+python3 -B packages/lang/tests/check.py
+python3 -B packages/lang/build.py build/packages/lang/data
+~~~
 
 ## Admission criteria
 
@@ -18,7 +40,7 @@ The checks depend on the domain. A résumé package might verify that a city bel
 
 ## Directory conventions
 
-Use `packages/<namespace>/` for a package. A namespace may contain several slash-separated segments. Only its `data/` directory is mounted. The following paths illustrate a possible layout for `geo/cn`.
+Use `packages/<namespace>/` for a package. A namespace may contain several slash-separated segments. Only the installed `data/` directory is mounted. For a package authored in `src/*.ontog`, build this directory in a fresh deployment tree. Keep generated files out of version control. The following paths illustrate a possible layout for `geo/cn`.
 
 | Path relative to `packages/geo/cn/` | Purpose |
 | --- | --- |

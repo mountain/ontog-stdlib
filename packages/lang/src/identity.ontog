@@ -1,0 +1,135 @@
+# 03 · Identity · 同一性与可辨认性
+# O1–O5. What must remain unchanged when one item replaces another? 替换一项时，哪些结果必须保持不变？
+
+identity.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    同一性
+    The criterion under which two references count as referring to one and the same thing.
+    据以认定两次指称所指为同一者的准则。
+}
+
+equality.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    相等
+    Agreement as values under the definitions of a given domain.
+    依照给定论域的定义，两个值相同。
+}
+
+equivalence.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    等价
+    A reflexive, symmetric and transitive relation that groups items by a chosen criterion.
+    满足自反、对称和传递的关系，按选定的判据将各项归类。
+}
+
+difference.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    差异
+    A particular respect in which two readings or outcomes disagree.
+    两个读数或结果实际表现出的某一处不同。
+}
+
+context.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    上下文
+    The surrounding conditions and operations in which a candidate may be used and observed.
+    一个候选项被使用和观察时，周围给定的条件与操作。
+}
+
+invariant.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    不变量
+    A quantity or property preserved by every change in a specified family.
+    在指定的一组变化下始终保持的量或性质。
+}
+
+continuity.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    延续性
+    A link between earlier and later occurrences justified by a model of what persists through change.
+    依据对变化中何物得以延续的约定和证据，在先后两次出现之间建立的联系。
+}
+
+substitutability.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    可替代性
+    The ability to replace one occurrence by another in every allowed context while preserving all required outcomes, including observable rejection.
+    在所有允许的上下文中替换一次出现，仍保持全部指定结果的能力。若拒绝可见，拒绝也须保持。
+}
+
+sufficiency.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    充分性
+    Observations are sufficient for a question when equal readings always imply equal answers.
+    若读数相同必然得到相同的答案，这组观察就足以回答该问题。
+}
+
+quotient.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    商
+    The collection of classes obtained by treating equivalent items as one.
+    按给定的等价关系把同类项视为一项后得到的全体等价类。
+}
+
+basis.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    基
+    A family of observations that retains every distinction needed for the task. A minimum basis also minimizes a specified cost.
+    足以保留任务所需全部区别的一组观察。若另给代价，还可求使代价最小的基。
+}
+
+# These are two records. Both have the English spelling Suzhou.
+# 两条记录的英文拼写相同，查省会却有不同结果。
+jiangsu-suzhou.city {
+    {name:en}｜{name:zh}
+
+    Suzhou
+    苏州
+}
+
+anhui-suzhou.city {
+    {name:en}｜{name:zh}
+
+    Suzhou
+    宿州
+}
+
+comparisons.schema {
+    {concept:left}｜{concept:right}｜{concept:within}｜{concept:first}｜{concept:second}
+
+    object.concept
+    object.concept
+    context.concept
+    observation.concept
+    observation.concept
+}
+
+comparisons.relation {
+    {object:left}｜{object:right}｜{context:within}｜{observation:first}｜{observation:second}
+
+    jiangsu-suzhou.city
+    anhui-suzhou.city
+    english-name
+    Suzhou
+    Suzhou
+
+    jiangsu-suzhou.city
+    anhui-suzhou.city
+    capital-english-name
+    Nanjing
+    Hefei
+}
+
+# The model tracks the records here. Continuing an entity across time needs its own evidence.
+# 此处辨认的是记录。要追踪跨期实体，还须另给延续的证据。

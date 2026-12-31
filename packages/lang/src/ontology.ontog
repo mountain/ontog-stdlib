@@ -1,0 +1,124 @@
+# 02 · Ontology · 本体
+# O0 / Naming. A city can play several roles on the same journey. 同一座城市在旅途中可以承担不同角色。
+
+entity.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    实体
+    Something we track across records or times under a stated criterion of continuity.
+    依据某种延续准则，在不同时刻或不同记录中仍可认作同一者。
+}
+
+object.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    对象
+    Whatever we single out to describe, compare or act on, including a concept or a relation.
+    当前指明并加以描述、比较或操作的事物。概念和关系本身也可以成为对象。
+}
+
+concept.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    概念
+    A criterion we can apply repeatedly to decide what falls under it in a given domain.
+    在给定论域中，可以反复用来判断哪些对象归入其中的判据。
+}
+
+kind.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    种类
+    A classification used to determine what may occupy a position and how it may be interpreted.
+    在某个位置上采用的分类，用来规定该位置可以接受什么，以及如何解释它。
+}
+
+instance.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    实例
+    An object considered as a particular case of a kind.
+    归入某一种类的具体对象。
+}
+
+relation.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    关系
+    A specification of which combinations of arguments hold, with each argument identified by its role.
+    对哪些论元组合成立的规定。每个论元在关系中都有自己的角色。
+}
+
+role.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    角色
+    The part an argument plays in a relation, such as the origin or destination of a journey.
+    论元在一项关系中承担的职责，例如旅程的出发地或目的地。
+}
+
+property.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    属性
+    A condition that holds or fails for an object in a given context.
+    在给定语境中，可以判断某个对象是否具有的性质。
+}
+
+attribute.concept {
+    {name:zh}｜{description:english}｜{description:chinese}
+
+    特征
+    An aspect of an object to which a value can be assigned, such as its province.
+    对象可以取值的一个方面，例如一座城市所属的省份。
+}
+
+# The name before the dot identifies a definition. Classification is recorded separately.
+# 点号前给出定义名。个体属于什么种类、在此承担什么角色，分别记在下面的关系里。
+hangzhou.city {
+    {name:en}｜{name:zh}
+
+    Hangzhou
+    杭州
+}
+
+ningbo.city {
+    {name:en}｜{name:zh}
+
+    Ningbo
+    宁波
+}
+
+classification.schema {
+    {concept:subject}｜{concept:classifier}｜{concept:use}
+
+    instance.concept
+    kind.concept
+    role.concept
+}
+
+classification.relation {
+    {instance:subject}｜{kind:classifier}｜{role:use}
+
+    hangzhou.city
+    city
+    origin
+
+    hangzhou.city
+    city
+    destination
+
+    ningbo.city
+    city
+    stop
+}
+
+# One city occupies two distinct positions in a round trip.
+# 往返途中，出发地和目的地可以是同一座城市。
+journey.relation {
+    {city:origin}｜{city:stop}｜{city:destination}
+
+    hangzhou.city
+    ningbo.city
+    hangzhou.city
+}
